@@ -252,7 +252,7 @@ const horrorWatchlist = [
   { id: 'tt28821371', prefix: 'mads' }, // MadS
   { id: 'tt34508974', prefix: 'sndn' }, // Silent Night, Deadly Night
   { id: 'tt2870612', prefix: 'aasb' }, // As Above, So Below
-  { id: 'tt0124102', prefix: 'strangeland' }, //Strangeland (1998) - Welcome to Xibalba "what was god thinking when he made Carlton" TW: SA, Torture, Mutilation, Body Horror (kinda), Gore. If you're a true crime fan, Think David Parker Ray (Toybox Killer) if he was alternative, with a fetish for body modification. Spoiler: Most satisfying ending in the history of film and you might wanna make a new playlist to add every song in this film becuase the musiccccccc AND THEY PUT THE NAMES OF ALL THE SONGS SO STICK AROUND A LITTLE BIT FOR THE CREDIS. Lowkey a cult classic i don't know why more people dont talk about it o7
+  { id: 'tt0124102', prefix: 'strangeland' }, //Strangeland (1998) 9.8/10 - Welcome to Xibalba "what was god thinking when he made Carlton" TW: SA, Torture, Mutilation, Body Horror (kinda), Gore. If you're a true crime fan, Think David Parker Ray (Toybox Killer) if he was alternative, with a fetish for body modification. Spoiler: Most satisfying ending in the history of film and you might wanna make a new playlist to add every song in this film becuase the musiccccccc AND THEY PUT THE NAMES OF ALL THE SONGS SO STICK AROUND A LITTLE BIT FOR THE CREDIS. Lowkey a cult classic i don't know why more people dont talk about it o7
   //"...Don't be afrid to die. Death is the standard by which the reality and depth of all things can be judged" "Pain is a uniquly personal expirience"
   {id: 'tt1703199', prefix: 'graveEncounters'}, //Grave Encounters
   {id: 'tt37287335', prefix: 'obsession'}, //Obsession
@@ -279,7 +279,13 @@ const horrorWatchlist = [
   {id: 'tt0125198', prefix: 'Women’s Flesh: My Red Guts'},
   {id: 'tt0387564', prefix: 'Saw'}, //Most people are so ungrateful for being alive but not you, not anymore-- nota after this movie. This franchises's reputation preceeds it and all i have to say is that rep is deserved. I DONT GIVE A FUCK WHAT ROTTON FUCK ROTTON TOMATOES But in terms of an actual movie review, it's a great babystep into more gorey and semi-hard core horror. It's not jumpscare actully supposed to scare you horror but the kind that turns your heart into a vibrator cycling through the different levels of intensity. In my opinion it is one of the greatest horror movies to start with if you're just getting into the genre :P
   
+  // ROMANCE MOVIES
   {id: '', prefix: 'thePerfection'},
+  {id:'', prefix: 'together'},
+  {id: '', prefix: 'goodBoy'},
+  {id: 'tt12358104', prefix: 'two'},
+  {id: 'tt0242527', prefix: 'theHole'}, //The Hole 9.8/10 best romance movie of all time
+
   {id: '', prefix: 'exhuma'},
   {id: '', prefix: 'theTunnel'},
   {id: '', prefix: 'theCloverfieldParadox'},
@@ -297,9 +303,9 @@ const horrorWatchlist = [
   {id:'', prefix: 'theBlairWitchProject'},
   {id:'tt3567288', prefix: 'theVisit'},
   {id:'', prefix: 'sinister'},
-  {id:'', prefix: ''},
-  {id:'', prefix: ''},
-  {id:'', prefix: ''},
+
+  {id:'', prefix: 'splinter'}, //Splinter (2008) 8.9/10
+  {id:'', prefix: 'fearStreet3'}, //cheak notes app o7
   {id: 'tt0432348', prefix: 'sawII'}, //the cure for death is immortality..by creating a legacy..by living a life worth rembering, you become imortal" which is excatly why the saw franchise is still talked about today as a classic in horror. ok so beoynd the ost disorienting cinemotograohy i thnk i've ever fallen victim to, which in hindsight is kind of a fitting artistic choice, this was a pretty solid movie and as sequals go i think I like this one more than the first Saw...even though it's kinda like final destination in that i kinda feels like an anthology? but yeah 8.8/10
   // just copy paste this o7 {id:'', prefix: ''},
 ];
