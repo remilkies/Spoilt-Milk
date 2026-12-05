@@ -244,6 +244,8 @@ function renderMovie(movie, prefix) {
   }
 }
 
+// review mechanics: slowburn om a scale of micheal bay to a24
+
 /* ==========================================
     MOVIE REGISTRY (courtasy of 2nd year Rem <3)
    ========================================== */
@@ -283,7 +285,7 @@ const horrorWatchlist = [
   {id: '', prefix: 'thePerfection'},
   {id:'', prefix: 'together'},
   {id:'', prefix: 'fearStreet3'},
-  {id: '', prefix: 'goodBoy'},
+  {id: '', prefix: 'goodBoy'}, //Alternate title: We need to talk about Frank OR what would it take for you to mot come backcq44 
   {id: 'tt12358104', prefix: 'two'},
   {id: 'tt0242527', prefix: 'theHole'}, //The Hole 9.8/10 best romance movie of all time genuinly my favriote romance ever
 
@@ -308,7 +310,12 @@ const horrorWatchlist = [
   {id:'', prefix: 'splinter'}, //Splinter (2008) 8.9/10
   {id: 'tt0432348', prefix: 'sawII'}, //the cure for death is immortality..by creating a legacy..by living a life worth rembering, you become imortal" which is excatly why the saw franchise is still talked about today as a classic in horror. ok so beoynd the ost disorienting cinemotograohy i thnk i've ever fallen victim to, which in hindsight is kind of a fitting artistic choice, this was a pretty solid movie and as sequals go i think I like this one more than the first Saw...even though it's kinda like final destination in that i kinda feels like an anthology? but yeah 8.8/10
   {id:'', prefix: 'residentEvil2026'}, //
-  {id:'', prefix: 'victorianPsycho'} //when i first saw this poster it immideiently gave Lizzie Bordon vibes and for all intensive purposes you could draw parallells between patrick bateman and Lizzie Bordon. I have no idea if i'm gpnna watch this tho
+  {id:'', prefix: 'victorianPsycho'}, //when i first saw this poster it immideiently gave Lizzie Bordon vibes and for all intensive purposes you could draw parallells between patrick bateman and Lizzie Bordon. I have no idea if i'm gpnna watch this tho
+  {id:'', prefix: 'clayface'},
+  {id:'', prefix: 'badassBear'}, // this fully just gave me idea for a page f bear movies cociaine bear OH WHAT WAS THAT ONE WITH THE FUCKING HORRIBLE CGI CROCODILES OML
+  
+  {id:'', prefix: 'weapons'}, //FUCKING ATEEEEEEEEE ALTERNATE TITTLE: OLD WOMAN VS THE WORLD, 11/10
+  {id:'', prefix: 'barbarian'}
   // just copy paste this o7 {id:'', prefix: ''},
 ];
 
