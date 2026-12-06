@@ -281,41 +281,49 @@ const horrorWatchlist = [
   {id: 'tt0125198', prefix: 'Women’s Flesh: My Red Guts'},
   {id: 'tt0387564', prefix: 'Saw'}, //Most people are so ungrateful for being alive but not you, not anymore-- nota after this movie. This franchises's reputation preceeds it and all i have to say is that rep is deserved. I DONT GIVE A FUCK WHAT ROTTON FUCK ROTTON TOMATOES But in terms of an actual movie review, it's a great babystep into more gorey and semi-hard core horror. It's not jumpscare actully supposed to scare you horror but the kind that turns your heart into a vibrator cycling through the different levels of intensity. In my opinion it is one of the greatest horror movies to start with if you're just getting into the genre :P
   
+
+
   // ROMANCE MOVIES
-  {id: '', prefix: 'thePerfection'},
-  {id:'', prefix: 'together'},
-  {id:'', prefix: 'fearStreet3'},
-  {id: '', prefix: 'goodBoy'}, //Alternate title: We need to talk about Frank OR what would it take for you to mot come backcq44 
+  {id: 'tt7772580', prefix: 'thePerfection'},
+  {id:'tt31184028', prefix: 'together'},
+  {id:'tt9701942', prefix: 'fearStreet3'},
+  {id: 'tt19705884', prefix: 'goodBoy'}, //Alternate title: We need to talk about Frank OR what would it take for you to mot come backcq44 
   {id: 'tt12358104', prefix: 'two'},
   {id: 'tt0242527', prefix: 'theHole'}, //The Hole 9.8/10 best romance movie of all time genuinly my favriote romance ever
+  {id: 'tt17351924', prefix: 'saltburn'},
 
-  {id: '', prefix: 'exhuma'},
-  {id: '', prefix: 'theTunnel'},
-  {id: '', prefix: 'theCloverfieldParadox'},
-  {id: '', prefix: 'theSubstance'},
-  {id: '', prefix: 'theConjouring'},
-  {id: '', prefix: 'hereditary'},
+  {id: 'tt27802490', prefix: 'exhuma'},
+  {id: 'tt1735485', prefix: 'theTunnel'},
+  {id: 'tt2548396', prefix: 'theCloverfieldParadox'},
+  {id: 'tt17526714', prefix: 'theSubstance'},
+  {id: 'tt1457767', prefix: 'theConjouring'},
+  {id: 'tt7784604', prefix: 'hereditary'},
   {id: 'tt2798920', prefix: 'annahilation'}, //it's not scary but fucking hell is it beautiful. If the entire horror genre was hourse that jack built, this would be the rose garden 
-  {id: '', prefix: 'theDescent'},
+  {id: 'tt0435625', prefix: 'theDescent'},
   {id: 'tt1060277', prefix: 'cloverfield'},
   {id: 'tt26657236', prefix: 'backrooms'},
-  {id:'', prefix: 'host'},
-  {id:'', prefix: 'rec'},
-  {id:'', prefix: 'creep'},
-  {id:'', prefix: 'theVisit'},
-  {id:'', prefix: 'theBlairWitchProject'},
+  {id:'tt12749596', prefix: 'host'},
+  {id:'tt1038988', prefix: 'rec'},
+  {id:'tt2428170', prefix: 'creep'},
   {id:'tt3567288', prefix: 'theVisit'},
-  {id:'', prefix: 'sinister'},
+  {id:'tt0185937', prefix: 'theBlairWitchProject'},
+  {id:'tt1922777', prefix: 'sinister'},
 
-  {id:'', prefix: 'splinter'}, //Splinter (2008) 8.9/10
+  {id:'tt1031280', prefix: 'splinter'}, //Splinter (2008) 8.9/10
   {id: 'tt0432348', prefix: 'sawII'}, //the cure for death is immortality..by creating a legacy..by living a life worth rembering, you become imortal" which is excatly why the saw franchise is still talked about today as a classic in horror. ok so beoynd the ost disorienting cinemotograohy i thnk i've ever fallen victim to, which in hindsight is kind of a fitting artistic choice, this was a pretty solid movie and as sequals go i think I like this one more than the first Saw...even though it's kinda like final destination in that i kinda feels like an anthology? but yeah 8.8/10
-  {id:'', prefix: 'residentEvil2026'}, //
-  {id:'', prefix: 'victorianPsycho'}, //when i first saw this poster it immideiently gave Lizzie Bordon vibes and for all intensive purposes you could draw parallells between patrick bateman and Lizzie Bordon. I have no idea if i'm gpnna watch this tho
-  {id:'', prefix: 'clayface'},
-  {id:'', prefix: 'badassBear'}, // this fully just gave me idea for a page f bear movies cociaine bear OH WHAT WAS THAT ONE WITH THE FUCKING HORRIBLE CGI CROCODILES OML
+  {id:'tt35538033', prefix: 'residentEvil2026'}, //
+  //{id:'', prefix: 'victorianPsycho'}, //when i first saw this poster it immideiently gave Lizzie Bordon vibes and for all intensive purposes you could draw parallells between patrick bateman and Lizzie Bordon. I have no idea if i'm gpnna watch this tho
+  {id:'tt34890576', prefix: 'clayface'},
+  //{id:'', prefix: 'badassBear'}, // this fully just gave me idea for a page f bear movies cociaine bear OH WHAT WAS THAT ONE WITH THE FUCKING HORRIBLE CGI CROCODILES OML
   
-  {id:'', prefix: 'weapons'}, //FUCKING ATEEEEEEEEE ALTERNATE TITTLE: OLD WOMAN VS THE WORLD, 11/10
-  {id:'', prefix: 'barbarian'}
+  {id:'tt26581740', prefix: 'weapons'}, //FUCKING ATEEEEEEEEE ALTERNATE TITTLE: OLD WOMAN VS THE WORLD, 11/10
+  {id:'tt15791034', prefix: 'barbarian'},
+  {id:'tt4160708', prefix: "don'tBreathe"}, //I watched this movie the year it came out when i was 11, literally one of the first movie's i ever watched by myself and the first scaryu movie i've ver watched. 7.7/10 (added one point for the nostalgia)
+  {id:'tt0083907', prefix: 'theEvilDead'},
+  {id: 'tt38984184', prefix: '418'}, //under section 11037 (nerdy ass danganmgronpa reference) scary movies that are just scary numbers,
+  {id:'tt34381258', prefix: 'heel'},
+  {id:'tt13345606', prefix: 'evilDeadRise'},
+  
   // just copy paste this o7 {id:'', prefix: ''},
 ];
 
