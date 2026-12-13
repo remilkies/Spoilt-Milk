@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="icon" type="image/svg+xml" href="../assets/bloodDrop.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{TITLE}} — Spoilt Milk</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://use.typekit.net/awq4uvt.css" />
+    <link rel="stylesheet" href="../Css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Creepster&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body data-imdb-id="{{IMDB_ID}}">
+    <div id="global-nav-anchor"></div>
+
+    <section name="movieInfo">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="movie-item">
+              <img src="../{{POSTER}}" alt="{{TITLE}} Movie Poster" />
+              <h3>{{TITLE}}</h3>
+            </div>
+          </div>
+
+          <div class="col-md-9">
+            <div id="movie-genres">{{GENRE}}</div>
+
+            <div id="trigger-warning">
+              <!-- Add <p class="tags">...</p> here -->
+            </div>
+
+            <div class="movie-content">
+              <h3>Description</h3>
+              <p>{{DESC}}</p>
+            </div>
+
+            <blockquote id="movie-quote">"QUOTE HERE" — Source</blockquote>
+            <div id="review-container">0% Spoilt</div>
+
+            <div class="movie-content">
+              <h3>Spoilt Review</h3>
+              <p>Write your main review here...</p>
+
+              <button id="review-extended-btn">Read More</button>
+              <div id="review-extended" style="display: none;">
+                <p>Write extended / spoiler thoughts here...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <section class="footer">
+        <img src="../assets/images/footerTop.jpg" width="1470" alt="Footer Border Image" />
+        <h3>Want more from the Yappers?</h3>
+        <p><i>Copyright 2026 - REMByte</i></p>
+      </section>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

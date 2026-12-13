@@ -350,14 +350,253 @@ async function loadWatchlist() {
   });
 }
 
+function createMovieCard(movie, { href = '', colClass = 'col-md-3' } = {}) { 
+  const col = document.createElement('div');
+  col.className = colClass;
+
+  const card = document.createElement('div');
+  card.className = 'movie-item';
+
+  const img = document.createElement('img');
+  img.src = movie.image;
+  img.alt = `${movie.title} Movie Poster`;
+
+  const title = document.createElement('h3');
+  title.textContent = movie.title;
+
+  if (href) {
+    const link = document.createElement('a');
+    link.href = href;
+    link.append(img, title);
+    card.appendChild(link);
+  } else {
+    card.appendChild(card);
+
+  }
+
+  col.appendChild(card);
+  return col;
+}
+
+async function renderMovieCollection(items, containerId, colClass = 'col-md-3') {
+  const container = document.getElementById(containerId);
+  if (!container || !Array.isArray(items) || items.length === 0) return;
+
+  const results = await Promise.allSettled(
+    items.map(async (item) => {
+      const movie = await getMovie(item.id);
+      return { movie, item};
+    })
+  );
+
+  const fragment = document.createDocumentFragment();
+
+  results.forEach((result, index) => {
+    if (result.status === 'fulfilled') {
+      const { movie, item } = result.value;
+      fragment.appendChild(createMovieCard(movie, { href: item.href, colClass }));
+    } else {
+      console.error(`Failed to load movie "${items[index].id}":`, result.reason);
+    }
+  });
+
+  container.replaceChildren(fragment);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initAgeGate();
   loadNavbar();
   initReviewToggle();
   loadWatchlist();
+  initDynamicReview();
+  renderMovieCollection(editorsChoice, 'editors-choice-grid', 'col-md-3');
+  loadMovieTemplate();
 });
 
 const editorsChoice = [
+ { id: 'tt7772580', href: 'movies/ThePerfection.html' },
+ { id: 'tt2870612', href: 'movies/AsAboveSoBelow.html' },
+ { id: 'tt27802490', href: 'movies/Exhuma.html' },
+ { id: 'tt1703199', href: 'movies/GraveEncounters.html' },
+ { id: 'tt1735485', href: 'movies/TheTunnel.html' },
+ { id: 'tt2548396', href: 'movies/TheCloverfieldParadox.html' },
+ { id: 'tt4267026', href: 'movies/HellHouseLLC.html' },
+ { id: 'tt17526714', href: 'movies/TheSubstance.html' },
 
+//  { id: 'tt', href: 'movies/.html' },
 ]
 
+/* ==========================================
+   REVIEWS DATA (keyed by IMDb ID)
+   ========================================== */
+   const movieReviews = {
+    tt37287335: { // Obsession
+      rating: '9.5/10',
+      warnings: 'TW: ...',
+      intro: [
+        'PASTE FIRST PARAGRAPH(S) OF YOUR OBSESSION REVIEW HERE.',
+      ],
+      extended: [
+        'PASTE THE "READ MORE" / SPOILER PARAGRAPHS HERE (or leave empty [] if none).',
+      ],
+    },
+  };
+  
+  function renderParagraphs(container, paragraphs) {
+    if (!container) return;
+    container.replaceChildren(
+      ...paragraphs.map((text) => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        return p;
+      })
+    );
+  }
+  
+  async function loadMovieTemplate() {
+    const container = document.getElementById('review-container');
+    if (!container) return; // only runs on movie.html
+  
+    const imdbId = new URLSearchParams(window.location.search).get('id');
+    const titleEl = document.getElementById('movieTitle');
+  
+    if (!imdbId) {
+      if (titleEl) titleEl.textContent = 'No movie selected.';
+      return;
+    }
+  
+    try {
+      const movie = await getMovie(imdbId);
+      renderMovie(movie, 'movie'); // fills #movieTitle, #movieDesc, #movieGenre, #moviePoster
+      document.title = `${movie.title} — Spoilt Milk`;
+  
+      const review = movieReviews[imdbId];
+      if (!review) return;
+  
+      const ratingEl = document.getElementById('movieRating');
+      const warningsEl = document.getElementById('movieWarnings');
+      if (ratingEl && review.rating) ratingEl.textContent = `Rating: ${review.rating}`;
+      if (warningsEl && review.warnings) warningsEl.textContent = review.warnings;
+  
+      renderParagraphs(document.getElementById('review-intro'), review.intro || []);
+  
+      const extBtn = document.getElementById('review-extended-btn');
+      const extBox = document.getElementById('review-extended');
+      if (review.extended && review.extended.length > 0 && extBtn && extBox) {
+        renderParagraphs(extBox, review.extended);
+        extBtn.style.display = 'inline-block'; // reveals button for initReviewToggle()
+      }
+    } catch (err) {
+      console.error('Failed to load review template:', err);
+      if (titleEl) titleEl.textContent = 'Movie not found in the crypt.';
+    }
+  }
+
+  /* ==========================================
+   DYNAMIC MOVIE REVIEWS DATA
+   ========================================== */
+const movieReviews = {
+  tt37287335: { // Obsession (also matches prefix "obsession")
+    warnings: ['Self Harm', 'Sexual Assault'],
+    quote: '"THIS MOVIE IS B-A-N-A-N-A-S" — Hud Supremacist',
+    score: '98% Spoilt',
+    intro: [
+      'First of all, Curry Barker absolutely cooked with Obsession, easily one of the most unsettling and brilliant films to hit screens this year.',
+      'But underneath the horror, this film says everything about how comfortable men are with blatantly coercing women and capitalising on a situation while genuine consent is entirely impossible. (for the people thinking "not all men", congradulations for having an open mind, have a nice day o7)',
+      'The genius of Obsession is that the supernatural curse is just a mirror for real-world gender dynamics. It perfectly captures how entitlement masquerades as romance. The "main character", Bear, doesn\'t want a human being; he wants compliance.',
+      'Watching that play out— where a lack of autonomy is treated as a win, followed by a total refusal to take accountability when things shatter— makes it one of the most brilliant, uncomfortable relationship horrors in years.',
+      'But then again, it’s just a movie right :P',
+    ],
+    extendedLabel: 'is it though?',
+    extended: [
+      'ok no. "it\'s just a movie" is a cope we tell ourselves so we can actually sleep at night once the horror binge is over. The best horror doesn\'t invent new monsters out of nowhere; it just takes a very real, very mundane societal rot and puts a supernatural lens over it so we\'re forced to stare it right in the face.',
+      'Bear’s entire "timid, nice guy" routine is just a mask for total entitlement. The horror of the movie isn\'t just supernatural. It’s the fact that Bear is perfectly willing to treat a complete lack of genuine agency as "consent" as long as it gets him what he wants, only to immediately feign ignorance, refuse to take accountability and believe himself to be innocent and a victim ("I had no idea it would go this far!") when the house starts burning down.',
+      'Men like Bear hide behind the excuse of "passive compliance" or "cluelessness" but we HAVE to acknowledge that the coercion wasn\'t some subtle, accidental misunderstanding. It was an active, aggressive choice disguised as a shrug. The subtext here is vicious.',
+      'The Anatomy of the "Innocent Perpetrator" isn\'t just a terrifying layer of psychological horror in film, but immitates real life:',
+      'The Intentional Blindspot: They aren\'t just lying to the world when they say "I didn\'t think it would turn out like this", they\'re actively gaslighting themselves. They construct a reality where their desires are so paramount that the destruction left in their wake is treated like an unavoidable natural disaster rather than a consequence of their actions.',
+      'Weaponized Victimhood: The shift from perpetrator to victim is the ultimate defensive maneuver. By convincing themselves they\'re the ones suffering, they completely absolve themselves of the need to feel guilt, offer a genuine apology, or face accountability.',
+      'Horror is at its absolute best when it acts as a trojan horse for social critique. Obsession gives people the thrill of a supernatural curse, but leaves them sitting with the deeply uncomfortable reality of everyday entitlement and the fragility of male accountability.',
+    ],
+  },
+};
+
+// Allows linking via ?id=tt37287335 OR ?movie=obsession
+function resolveMovieEntry(key) {
+  if (!key) return null;
+  if (movieReviews[key]) {
+    const match = horrorWatchlist.find((item) => item.id === key);
+    return { id: key, review: movieReviews[key], entry: match };
+  }
+  const byPrefix = horrorWatchlist.find((item) => item.prefix === key);
+  if (byPrefix && movieReviews[byPrefix.id]) {
+    return { id: byPrefix.id, review: movieReviews[byPrefix.id], entry: byPrefix };
+  }
+  return null;
+}
+
+function setParagraphs(el, paragraphs = []) {
+  if (!el) return;
+  el.replaceChildren(
+    ...paragraphs.map((text) => {
+      const p = document.createElement('p');
+      p.textContent = text;
+      return p;
+    })
+  );
+}
+
+function setTags(el, tags = []) {
+  if (!el) return;
+  el.replaceChildren(
+    ...tags.map((tag) => {
+      const p = document.createElement('p');
+      p.className = 'tags';
+      p.textContent = tag;
+      return p;
+    })
+  );
+}
+
+async function initDynamicReview() {
+  const pageEl = document.getElementById('movie-review-page');
+  if (!pageEl) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const rawKey = params.get('id') || params.get('movie');
+  const resolved = resolveMovieEntry(rawKey);
+
+  const titleEl = document.getElementById('movieTitle');
+  if (!resolved) {
+    if (titleEl) titleEl.textContent = 'Review not found.';
+    return;
+  }
+
+  const { id, review } = resolved;
+
+  try {
+    const movie = await getMovie(id);
+    renderMovie(movie, 'movie');
+    document.title = `${movie.title} — Spoilt Milk`;
+  } catch (err) {
+    console.warn(`Movie metadata not in movies.json for ${id}, rendering review anyway:`, err);
+    if (titleEl && rawKey) titleEl.textContent = rawKey;
+  }
+
+  setTags(document.getElementById('movieWarnings'), review.warnings);
+
+  const quoteEl = document.getElementById('movieQuote');
+  if (quoteEl) quoteEl.textContent = review.quote || '';
+
+  const scoreEl = document.getElementById('movieScore');
+  if (scoreEl) scoreEl.textContent = review.score || '';
+
+  setParagraphs(document.getElementById('review-intro'), review.intro);
+
+  const extBtn = document.getElementById('review-extended-btn');
+  const extBox = document.getElementById('review-extended');
+  if (extBtn && extBox && Array.isArray(review.extended) && review.extended.length > 0) {
+    setParagraphs(extBox, review.extended);
+    extBtn.textContent = review.extendedLabel || 'Read More';
+    extBtn.style.display = 'inline-block';
+  }
+}

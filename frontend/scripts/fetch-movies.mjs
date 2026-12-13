@@ -1,5 +1,6 @@
 
 //   node --env-file=.env scripts/fetch-movies.mjs
+//   node scripts/make-movie-page.mjs tt37287335 obsession
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
